@@ -160,10 +160,17 @@ extension Editor {
     bar.active = nil
     dropdown.selected = nil
   }
+  static func isFontShortcut(_ event: NSEvent) -> Bool {
+    let flags = event.modifierFlags.intersection([.control, .command, .option, .shift])
+    guard event.type == .keyDown, flags == .control || flags == .command else { return false }
+    // Control can produce a control character, and a Korean layout can report ㅅ.
+    let key = event.charactersIgnoringModifiers?.lowercased() ?? ""
+    return key == "t" || (event.keyCode == 17 && (key == "ㅅ" || key == "\u{14}" || key.isEmpty))
+  }
   func menuEvent(_ e: NSEvent) -> Bool {
     if e.type == .keyDown {
       let flags = e.modifierFlags.intersection([.control, .command, .option, .shift])
-      let key = e.charactersIgnoringModifiers?.lowercased() ?? ""
+      let key = Self.isFontShortcut(e) ? "t" : (e.charactersIgnoringModifiers?.lowercased() ?? "")
       if flags == .option, let idx = ["f", "e", "o", "v", "h"].firstIndex(of: key) {
         menu(idx)
         return true

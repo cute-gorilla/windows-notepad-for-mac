@@ -7,6 +7,12 @@ final class PadWindow: NSWindow {
   override func performClose(_ sender: Any?) {
     if owner?.mayClose() == true { close() }
   }
+  override func performKeyEquivalent(with event: NSEvent) -> Bool {
+    if attachedSheet == nil, Editor.isFontShortcut(event), owner?.menuEvent(event) == true {
+      return true
+    }
+    return super.performKeyEquivalent(with: event)
+  }
   override func sendEvent(_ event: NSEvent) {
     if attachedSheet == nil && owner?.menuEvent(event) == true { return }
     super.sendEvent(event)

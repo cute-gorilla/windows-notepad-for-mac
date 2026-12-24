@@ -89,12 +89,19 @@ final class PadApp: NSObject, NSApplicationDelegate {
     }
     edit.addItem(withTitle: tr("찾기…", "Find…"), action: #selector(search), keyEquivalent: "f")
       .target = self
+    let format = add(tr("서식", "Format"))
+    format.addItem(withTitle: tr("글꼴…", "Font…"), action: #selector(fontSettings), keyEquivalent: "t")
+      .target = self
     let win = add(tr("윈도우", "Window"))
     NSApp.windowsMenu = win
     win.addItem(withTitle: tr("최소화", "Minimize"), action: #selector(minimize), keyEquivalent: "m")
       .target = self
     win.addItem(withTitle: tr("확대/축소", "Zoom"), action: #selector(maximize), keyEquivalent: "")
       .target = self
+  }
+  @objc func fontSettings() {
+    guard NSApp.modalWindow == nil, let pad = current, pad.window.attachedSheet == nil else { return }
+    pad.chooseFont()
   }
   @objc func info() { current?.about() }
   @objc func minimize() { current?.window.miniaturize(nil) }

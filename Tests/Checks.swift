@@ -93,6 +93,15 @@ func checks() throws {
   precondition(abs(fontPanel.selection!.pointSize - 21.65) < 0.001)
   precondition(pad.menuItems(2)[1].key == "t")
   precondition(fontPanel.panel.title == "글꼴")
+  func shortcut(_ flags: NSEvent.ModifierFlags, _ key: String) -> Bool {
+    let event = NSEvent.keyEvent(
+      with: .keyDown, location: .zero, modifierFlags: flags, timestamp: 0, windowNumber: 0,
+      context: nil, characters: key, charactersIgnoringModifiers: key, isARepeat: false, keyCode: 17)!
+    return Editor.isFontShortcut(event)
+  }
+  precondition(shortcut(.command, "t") && shortcut(.control, "t"))
+  precondition(shortcut(.control, "\u{14}") && shortcut(.command, "ㅅ"))
+  precondition(!shortcut([], "t") && !shortcut([.command, .shift], "t"))
   precondition(FontDialog.parseSize(" 6 ") == 6 && FontDialog.parseSize("120") == 120)
   for input in ["", "5", "120.5", "NaN", "12pt", "-10", "12.3.4"] {
     fontPanel.sizeField.stringValue = input
