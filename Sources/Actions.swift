@@ -109,9 +109,11 @@ extension Editor {
   }
   func chooseFont() {
     window.makeFirstResponder(editor)
-    let f = NSFontManager.shared
-    f.setSelectedFont(baseFont, isMultiple: false)
-    f.orderFrontFontPanel(nil)
+    if let font = FontDialog(font: baseFont).run(over: window) {
+      setFont(font)
+      editor.scrollRangeToVisible(editor.selectedRange())
+    }
+    window.makeFirstResponder(editor)
   }
   func goTo() {
     let a = NSAlert()

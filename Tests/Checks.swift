@@ -88,6 +88,50 @@ func checks() throws {
   try shot("menu")
   pad.closeMenu()
   precondition(pad.editor.string == sample && pad.dirty)
+  let fontPanel = FontDialog(font: pad.baseFont)
+  precondition(fontPanel.selection?.fontName == pad.baseFont.fontName)
+  precondition(abs(fontPanel.selection!.pointSize - 21.65) < 0.001)
+  precondition(pad.menuItems(2)[1].key == "t")
+  precondition(fontPanel.panel.title == "글꼴")
+  precondition(FontDialog.parseSize(" 6 ") == 6 && FontDialog.parseSize("120") == 120)
+  for input in ["", "5", "120.5", "NaN", "12pt", "-10", "12.3.4"] {
+    fontPanel.sizeField.stringValue = input
+    fontPanel.refresh()
+    precondition(!fontPanel.ok.isEnabled && fontPanel.selection == nil)
+  }
+  fontPanel.sizeField.stringValue = "16,5"
+  fontPanel.refresh()
+  precondition(fontPanel.ok.isEnabled && fontPanel.selection?.pointSize == 16.5)
+  fontPanel.step.doubleValue = 17.5
+  fontPanel.stepped()
+  precondition(fontPanel.selection?.pointSize == 17.5)
+  let originalSelection = pad.editor.selectedRange()
+  let originalFont = pad.baseFont
+  fontPanel.sizes.selectRowIndexes(IndexSet(integer: 9), byExtendingSelection: false)
+  precondition(fontPanel.selection?.pointSize == 18 && fontPanel.sizeField.stringValue == "18")
+  precondition(pad.baseFont == originalFont && fontPanel.result == nil)
+  let alternate = fontPanel.families.selectedRow == 0 ? 1 : 0
+  fontPanel.families.selectRowIndexes(IndexSet(integer: alternate), byExtendingSelection: false)
+  precondition(fontPanel.selection?.fontName != originalFont.fontName)
+  fontPanel.resetFont()
+  precondition(fontPanel.selection?.fontName == originalFont.fontName)
+  fontPanel.sizeField.stringValue = "18"
+  fontPanel.refresh()
+  let dialogView = fontPanel.panel.contentView!
+  dialogView.layoutSubtreeIfNeeded()
+  let image = dialogView.bitmapImageRepForCachingDisplay(in: dialogView.bounds)!
+  dialogView.cacheDisplay(in: dialogView.bounds, to: image)
+  try image.representation(using: .png, properties: [:])!.write(
+    to: URL(fileURLWithPath: "work/font.png"))
+  pad.setFont(fontPanel.selection!)
+  precondition(pad.baseFont.pointSize == 18 && pad.editor.font?.pointSize == 18)
+  precondition(pad.editor.selectedRange() == originalSelection && pad.editor.string == sample)
+  pad.zoom(10)
+  precondition(abs(pad.editor.font!.pointSize - 19.8) < 0.001 && pad.baseFont.pointSize == 18)
+  pad.zoom(0)
+  pad.setFont(originalFont)
+  print(
+    "✓ font selection, custom sizes, stepper, validation, reset, zoom and selection preservation")
   pad.loadNote(Document(contents: String(repeating: "메모장", count: 50)))
   pad.toggleWrap()
   try shot("wrap")

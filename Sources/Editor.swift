@@ -89,7 +89,7 @@ final class Editor: NSObject, NSWindowDelegate, NSTextViewDelegate {
     let prefs = UserDefaults.standard
     if app != nil {
       if let name = prefs.string(forKey: "font"),
-        let f = NSFont(name: name, size: max(8, prefs.double(forKey: "size")))
+        let f = NSFont(name: name, size: min(120, max(6, prefs.double(forKey: "size"))))
       {
         baseFont = f
       }

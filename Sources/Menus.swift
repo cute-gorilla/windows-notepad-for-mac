@@ -112,7 +112,7 @@ extension Editor {
     case 2:
       return [
         Item(tr("자동 줄 바꿈(W)", "Word Wrap"), mnemonic: "(W)", check: wrap) { self.toggleWrap() },
-        Item(tr("글꼴(F)...", "Font..."), mnemonic: "(F)") { self.chooseFont() },
+        Item(tr("글꼴(F)...", "Font..."), "t", mnemonic: "(F)") { self.chooseFont() },
       ]
     case 3:
       return [

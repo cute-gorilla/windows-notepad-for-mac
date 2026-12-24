@@ -20,9 +20,11 @@ Move `outputs/Notepad.app` to Applications to launch it directly. The app appear
 
 ## Change the language and font
 
-On first launch, the app uses Korean if it’s your preferred language and English otherwise. Choose **View → Language · 한국어** or **보기 → 언어 변경 · English** inside the document window. All open windows update immediately. The choice persists across launches. The macOS file and font panels follow the system language.
+On first launch, the app uses Korean if it’s your preferred language and English otherwise. Choose **View → Language · 한국어** or **보기 → 언어 변경 · English** inside the document window. All open windows update immediately. The choice persists across launches. System file dialogs follow the macOS language.
 
-Notepad looks for Malgun Gothic on this Mac, including locally installed Microsoft Office fonts. It falls back to Apple SD Gothic Neo. Fonts are not bundled. **Help → About Notepad** shows the current font. Choose **Format → Font** to change it or **View → Restore Default Font** to reset it.
+Notepad looks for Malgun Gothic on this Mac, including locally installed Microsoft Office fonts. It falls back to Apple SD Gothic Neo. Fonts are not bundled. **Help → About Notepad** shows the current font. Choose **View → Restore Default Font** to reset it.
+
+Press **⌘T** or **Ctrl+T** to open **Format → Font** inside Notepad. Pick a font and style, then select a size or type a number from 6 to 120 pt. Check the sample and press **OK** to apply the setting to the current window and remember it for new windows. **Cancel** leaves your settings unchanged. Zoom adjusts the view separately.
 
 **View → Classic Text Rendering** samples glyphs at three times their horizontal resolution and reduces them to a neutral grayscale mask. Turn it off for standard macOS rendering. The editor uses the system renderer while composing text.
 
