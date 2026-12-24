@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>ko</string>
+    <key>CFBundleIdentifier</key><string>io.github.cute-gorilla.windows-notepad-for-mac</string>
+    <key>CFBundleName</key><string>Windows Notepad for Mac</string>
+    <key>CFBundleDisplayName</key><string>윈도우 → 맥 메모장</string>
+    <key>CFBundleExecutable</key><string>WindowsNotepadForMac</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleIconFile</key><string>WindowsNotepadForMac.icns</string>
+    <key>CFBundleShortVersionString</key><string>1.1.0</string>
+    <key>CFBundleVersion</key><string>2</string>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>CFBundleDocumentTypes</key>
+    <array><dict>
+        <key>CFBundleTypeName</key><string>일반 텍스트</string>
+        <key>LSItemContentTypes</key><array><string>public.plain-text</string></array>
+        <key>CFBundleTypeRole</key><string>Editor</string>
+        <key>LSHandlerRank</key><string>Alternate</string>
+    </dict></array>
+</dict>
+</plist>
