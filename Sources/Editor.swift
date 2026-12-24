@@ -215,7 +215,7 @@ final class Editor: NSObject, NSWindowDelegate, NSTextViewDelegate {
     let name = doc.url?.lastPathComponent ?? recoveredName ?? tr("제목 없음", "Untitled")
     let title =
       (dirty ? "*" : "") + name + (recovered ? tr(" (복구됨)", " (Recovered)") : "")
-      + tr(" - Windows 메모장", " - Notepad")
+      + tr(" - 메모장", " - Notepad")
     bar.title = title
     window.title = title
     window.isDocumentEdited = dirty

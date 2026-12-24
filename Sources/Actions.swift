@@ -170,11 +170,13 @@ extension Editor {
     NSPrintOperation(view: view, printInfo: pi).run()
   }
   func about() {
+    let version =
+      Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     let info =
       tr(
-        "윈도우 → 맥 메모장 1.1  ·  MIT\nmacOS용 독립 오픈소스 일반 텍스트 편집기\n\n현재 글꼴  \(baseFont.displayName ?? baseFont.fontName)  \(baseFont.pointSize) pt\n\n글꼴은 이 Mac에서 불러옵니다. Microsoft 공식 제품이 아닙니다.",
-        "Windows Notepad for Mac 1.1  ·  MIT\nAn open-source plain text editor for macOS\n\nCurrent font  \(baseFont.displayName ?? baseFont.fontName)  \(baseFont.pointSize) pt\n\nFonts come from this Mac. Windows Notepad for Mac is independent of Microsoft."
+        "메모장 \(version)  ·  MIT\nmacOS용 독립 오픈소스 일반 텍스트 편집기\n\n현재 글꼴  \(baseFont.displayName ?? baseFont.fontName)  \(baseFont.pointSize) pt\n\n글꼴은 이 Mac에서 불러옵니다. Microsoft 공식 제품이 아닙니다.",
+        "Notepad \(version)  ·  MIT\nAn open-source plain text editor for macOS\n\nCurrent font  \(baseFont.displayName ?? baseFont.fontName)  \(baseFont.pointSize) pt\n\nFonts come from this Mac. Notepad is independent of Microsoft."
       )
-    _ = alert(tr("윈도우 → 맥 메모장", "Windows Notepad for Mac"), info, [tr("확인", "OK")])
+    _ = alert(tr("메모장", "Notepad"), info, [tr("확인", "OK")])
   }
 }

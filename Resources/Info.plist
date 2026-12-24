@@ -2,15 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleDevelopmentRegion</key><string>ko</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
     <key>CFBundleIdentifier</key><string>io.github.cute-gorilla.windows-notepad-for-mac</string>
-    <key>CFBundleName</key><string>Windows Notepad for Mac</string>
-    <key>CFBundleDisplayName</key><string>윈도우 → 맥 메모장</string>
-    <key>CFBundleExecutable</key><string>WindowsNotepadForMac</string>
+    <key>CFBundleName</key><string>Notepad</string>
+    <key>CFBundleDisplayName</key><string>Notepad</string>
+    <key>CFBundleExecutable</key><string>Notepad</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleIconFile</key><string>WindowsNotepadForMac.icns</string>
-    <key>CFBundleShortVersionString</key><string>1.1.0</string>
-    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleIconFile</key><string>Notepad.icns</string>
+    <key>CFBundleShortVersionString</key><string>1.1.1</string>
+    <key>CFBundleVersion</key><string>3</string>
     <key>NSPrincipalClass</key><string>NSApplication</string>
     <key>NSHighResolutionCapable</key><true/>
     <key>LSMinimumSystemVersion</key><string>13.0</string>

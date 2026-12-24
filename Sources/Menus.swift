@@ -134,7 +134,7 @@ extension Editor {
       ]
     default:
       return [
-        Item(tr("메모장 정보(A)", "About Windows Notepad for Mac"), mnemonic: "(A)") { self.about() }
+        Item(tr("메모장 정보(A)", "About Notepad"), mnemonic: "(A)") { self.about() }
       ]
     }
   }

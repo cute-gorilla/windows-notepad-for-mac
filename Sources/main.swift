@@ -54,18 +54,18 @@ final class PadApp: NSObject, NSApplicationDelegate {
       menu.addItem(parent)
       return sub
     }
-    let app = add(tr("윈도우 → 맥 메모장", "Windows Notepad for Mac"))
+    let app = add(tr("메모장", "Notepad"))
     app.addItem(
-      withTitle: tr("윈도우 → 맥 메모장 정보", "About Windows Notepad for Mac"), action: #selector(info),
+      withTitle: tr("메모장 정보", "About Notepad"), action: #selector(info),
       keyEquivalent: ""
     ).target = self
     app.addItem(.separator())
     app.addItem(
-      withTitle: tr("가리기", "Hide Windows Notepad for Mac"),
+      withTitle: tr("메모장 가리기", "Hide Notepad"),
       action: #selector(NSApplication.hide(_:)),
       keyEquivalent: "h")
     app.addItem(
-      withTitle: tr("종료", "Quit Windows Notepad for Mac"),
+      withTitle: tr("메모장 종료", "Quit Notepad"),
       action: #selector(NSApplication.terminate(_:)),
       keyEquivalent: "q")
     let f = add(tr("파일", "File"))

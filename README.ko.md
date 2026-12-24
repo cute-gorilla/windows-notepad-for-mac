@@ -16,7 +16,7 @@ cd windows-notepad-for-mac
 make run
 ```
 
-빌드된 `outputs/WindowsNotepadForMac.app`을 응용 프로그램 폴더로 옮기면 다음부터 바로 열 수 있습니다. 로컬 빌드는 임시 서명을 사용하며 Apple 공증을 받지 않았습니다.
+빌드된 `outputs/Notepad.app`을 응용 프로그램 폴더로 옮기면 다음부터 바로 열 수 있습니다. 앱 이름은 한국어로 **메모장**, 영어로 **Notepad**로 표시됩니다. 로컬 빌드는 임시 서명을 사용하며 Apple 공증을 받지 않았습니다.
 
 - `make verify`로 앱 서명과 Info.plist를 검사하고 아키텍처를 출력합니다.
 - `make test`로 한글 조합, 연속 삭제, 자동 줄 바꿈, 상태 표시, 인코딩과 줄 끝 변환을 검사합니다. 화면 예시는 `work/preview.png`와 `work/menu.png`로 생성됩니다.

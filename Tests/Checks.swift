@@ -69,6 +69,7 @@ func checks() throws {
   Language.english = true
   pad.updateTitle()
   precondition(pad.window.title == "*Untitled - Notepad")
+  precondition(pad.menuItems(4)[0].title == "About Notepad")
   precondition(pad.menuItems(0)[0].title == "New")
   precondition(pad.bar.names[2] == "Format")
   try shot("english")
@@ -77,7 +78,8 @@ func checks() throws {
   pad.closeMenu()
   Language.english = false
   pad.updateTitle()
-  precondition(pad.window.title == "*제목 없음 - Windows 메모장")
+  precondition(pad.window.title == "*제목 없음 - 메모장")
+  precondition(pad.menuItems(4)[0].title == "메모장 정보(A)")
   precondition(pad.menuItems(0)[0].title == "새로 만들기(N)")
   precondition(pad.editor.string == sample)
   print("✓ English and Korean menus, title and unchanged document")
