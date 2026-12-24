@@ -48,9 +48,9 @@ New files use UTF-8 and Windows CRLF. Click the status bar to change encoding or
 
 ## Compare with Windows 10
 
-[Windows 10 reference by CodeOmni](https://codeomni.tistory.com/268) · [Windows Notepad for Mac capture](docs/comparison.png)
+[Windows Notepad for Mac capture](docs/comparison.png)
 
-Type **가나다** into a blank Korean window, leave zoom at 100%, and open the Format menu. Both status bars show line 1, column 4, Windows CRLF and UTF-8. The reference has a green accent bar and a highlighted menu entry. Windows Notepad for Mac uses a white title bar. The reference display scale and font configuration are unknown, so this only compares the layout and appearance. Pixel equivalence to ClearType has not been established.
+To compare the layout with Windows 10 Notepad, type **가나다** into a blank document in both apps, set the zoom to 100%, and open the **Format** menu. The screenshot below shows the Mac app with the Korean interface. Font rendering may vary with the display scale and installed fonts.
 
 ![Korean interface with the Format menu open](docs/comparison.png)
 
